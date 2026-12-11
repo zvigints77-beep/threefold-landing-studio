@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Landing copy lives only in `src/components/landing/content.ts`; design variants import it. Why: variants must differ in design, never in text.
+- Each design variant is one file in `src/components/landing/Variant*.tsx`, chosen by the `v` search param on `/`. Why: variants stay comparable and removable one by one.
+- A variant sets its accent by overriding `--brand` / `--brand-gradient` on its wrapper; components use `text-brand`, `bg-brand`, `text-brand-gradient`. Why: one accent per variant without hard-coded colours.

@@ -1,23 +1,44 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { VariantA } from "@/components/landing/VariantA";
+import { VariantB } from "@/components/landing/VariantB";
+import { VariantC } from "@/components/landing/VariantC";
+import { VariantDock, type VariantId } from "@/components/landing/shared";
+
+const title = "Скрининг бизнеса — найдём главное ограничение роста за 1 день";
+const description =
+  "Маркетинг не приносит ожидаемого результата? За 1 день и 15 000 ₽ найдём, что мешает бизнесу расти, и дадим готовые выводы и план действий.";
+
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { v?: string } => {
+    const v = search["v"];
+    return typeof v === "string" ? { v } : {};
+  },
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const { v } = Route.useSearch();
+  const current: VariantId = v === "b" || v === "c" ? v : "a";
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="min-h-screen bg-background pb-28 text-foreground">
+      {current === "a" && <VariantA />}
+      {current === "b" && <VariantB />}
+      {current === "c" && <VariantC />}
+      <VariantDock current={current} />
+    </main>
   );
 }
