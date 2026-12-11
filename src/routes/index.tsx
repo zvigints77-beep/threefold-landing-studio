@@ -34,7 +34,8 @@ function Index() {
   const current: VariantId = v === "b" || v === "c" ? v : "a";
 
   return (
-    <main className="min-h-screen bg-background pb-28 text-foreground">
+    <main className="relative isolate min-h-screen bg-background pb-28 text-foreground">
+      <div aria-hidden className="bg-grid pointer-events-none fixed inset-0 -z-10" />
       {current === "a" && <VariantA />}
       {current === "b" && <VariantB />}
       {current === "c" && <VariantC />}

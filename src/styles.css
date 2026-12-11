@@ -80,6 +80,7 @@
   --color-growth: var(--growth);
   --color-volt: var(--volt);
   --color-frost: var(--frost);
+  --color-ice: var(--ice);
   --color-brand: var(--brand);
   --font-sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius-card: 16px;
@@ -87,6 +88,8 @@
   --shadow-halo: 0 0 44px 0 oklch(0 0 0 / 0.8);
   --shadow-halo-soft: 0 0 35px 0 oklch(0 0 0 / 0.5);
   --shadow-glow: 0 1px 0 0 oklch(0 0 0 / 0.85), 0 0 14px 0 oklch(1 0 0 / 0.25);
+  --shadow-brand: 0 1px 0 0 oklch(0 0 0 / 0.85), 0 0 22px 0 color-mix(in oklab, var(--brand) 40%, transparent);
+  --shadow-brand-strong: 0 1px 0 0 oklch(0 0 0 / 0.85), 0 0 34px 0 color-mix(in oklab, var(--brand) 60%, transparent);
   --shadow-glow-strong: 0 1px 0 0 oklch(0 0 0 / 0.85), 0 0 22px 0 oklch(1 0 0 / 0.42);
 }
 
@@ -123,6 +126,11 @@
   --growth: oklch(0.726 0.119 166.5);
   --volt: oklch(0.938 0.197 121.6);
   --frost: oklch(0.867 0.067 254.8);
+  /* Pale blue accent chosen by the owner (#C6E6F1). */
+  --ice: oklch(0.905 0.037 220.5);
+  /* Faint blue-gray graph-paper lines on the canvas. */
+  --grid-line: oklch(0.72 0.035 245 / 0.075);
+  --gradient-ice: linear-gradient(96.44deg, oklch(0.905 0.037 220.5) 6.12%, oklch(0.42 0.04 235) 110.28%);
   --gradient-ember: linear-gradient(97.13deg, oklch(0.793 0.131 49.5) 8.47%, oklch(0.312 0.089 32.8) 108.41%);
   --gradient-frost: linear-gradient(96.44deg, oklch(0.867 0.067 254.8) 6.12%, oklch(0.372 0.04 273) 110.28%);
   --gradient-volt: linear-gradient(96.44deg, oklch(0.938 0.197 121.6) 6.12%, oklch(0.429 0.085 103.3) 110.28%);
@@ -221,4 +229,14 @@
   background-size: 6px 6px;
   background-repeat: repeat-y;
   background-position: center top;
+}
+
+/* Architectural graph-paper backdrop: recedes behind content, fades toward the edges. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, black 40%, transparent 100%);
 }

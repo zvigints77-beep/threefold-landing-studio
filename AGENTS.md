@@ -33,3 +33,5 @@ use the editor.
 - Landing copy lives only in `src/components/landing/content.ts`; design variants import it. Why: variants must differ in design, never in text.
 - Each design variant is one file in `src/components/landing/Variant*.tsx`, chosen by the `v` search param on `/`. Why: variants stay comparable and removable one by one.
 - A variant sets its accent by overriding `--brand` / `--brand-gradient` on its wrapper; components use `text-brand`, `bg-brand`, `text-brand-gradient`. Why: one accent per variant without hard-coded colours.
+- Chain icons (`chainIcons`, `causeIcons`) and the CTA live in `src/components/landing/shared.tsx`, matched to content arrays by index. Why: all variants show the same icon per chain link.
+- The page backdrop grid is the `bg-grid` utility rendered once in `src/routes/index.tsx`, not per variant. Why: one background for every variant.

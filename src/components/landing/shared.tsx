@@ -1,5 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  Globe,
+  Handshake,
+  Inbox,
+  Megaphone,
+  Monitor,
+  ShoppingBag,
+  Tag,
+  TrendingUp,
+} from "lucide-react";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -13,7 +23,12 @@ export const VARIANTS: { id: VariantId; label: string; name: string }[] = [
   { id: "c", label: "C", name: "Тикер" },
 ];
 
-/** Ghost pill with a soft white halo: the system has no filled CTA colour. */
+/** Icons for `businessChain` (first screen) and `cause.chain` (third screen), by index. */
+export const chainIcons = [Megaphone, Monitor, Tag, ShoppingBag, TrendingUp];
+export const causeIcons = [Globe, Tag, Megaphone, Inbox, Handshake];
+export const FallbackIcon = Tag;
+
+/** Pill filled with the variant accent, with a glow of the same colour. */
 export function CtaButton({ className, compact = false }: { className?: string; compact?: boolean }) {
   return (
     <a
@@ -21,31 +36,17 @@ export function CtaButton({ className, compact = false }: { className?: string; 
       target="_blank"
       rel="noreferrer"
       className={cn(
-        "group inline-flex items-center justify-center gap-2 rounded-full border border-foreground/25 bg-background font-medium text-foreground shadow-glow transition-shadow duration-300 hover:shadow-glow-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal",
+        "group inline-flex items-center justify-center gap-2 rounded-full bg-brand font-semibold text-primary-foreground shadow-brand transition-shadow duration-300 hover:shadow-brand-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal",
         compact ? "h-9 px-4 text-[13px]" : "h-12 px-6 text-[15px]",
         className,
       )}
     >
       {compact ? "Обсудить задачу" : hero.cta}
       <ArrowUpRight
-        className="size-4 text-mist transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-        strokeWidth={1.5}
+        className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        strokeWidth={2}
       />
     </a>
-  );
-}
-
-export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground",
-        className,
-      )}
-    >
-      <span className="size-1.5 rounded-full bg-brand" />
-      {children}
-    </span>
   );
 }
 

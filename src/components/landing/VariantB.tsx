@@ -1,25 +1,20 @@
-import { Globe, Megaphone, Package, PhoneCall, Search, ShoppingBag, Tag } from "lucide-react";
-
 import { cn } from "@/lib/utils";
 import { businessChain, cause, hero, situations } from "./content";
-import { Container, CtaButton, Eyebrow, SiteNav } from "./shared";
-
-const chainIcons = [Search, Package, Tag, ShoppingBag, Globe, Megaphone, PhoneCall];
+import { Container, CtaButton, FallbackIcon, SiteNav, causeIcons, chainIcons } from "./shared";
 
 /** Variant B, "Схема": centred hero over a wide horizontal chain diagram, cool Frost accent. */
 export function VariantB() {
   return (
     <div
       id="top"
-      style={{ "--brand": "var(--signal)", "--brand-gradient": "var(--gradient-frost)" } as React.CSSProperties}
+      style={{ "--brand": "var(--ice)", "--brand-gradient": "var(--gradient-ice)" } as React.CSSProperties}
     >
       <SiteNav />
 
       <section className="pb-24 pt-12 lg:pt-20">
         <Container>
           <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-            <Eyebrow>{hero.eyebrow}</Eyebrow>
-            <h1 className="text-display mt-6">
+            <h1 className="text-display">
               <span className="block">{hero.question}</span>
               <span className="mt-2 block text-muted-foreground">
                 {hero.answerBefore}
@@ -42,7 +37,7 @@ export function VariantB() {
             </div>
             <ol className="mt-10 flex flex-col md:flex-row md:items-start">
               {businessChain.map((link, index) => {
-                const Icon = chainIcons[index] ?? Search;
+                const Icon = chainIcons[index] ?? FallbackIcon;
                 return (
                   <li key={link.name} className="flex flex-col items-center md:flex-1 md:flex-row md:items-start">
                     <div className="flex w-full flex-col items-center gap-3 md:w-auto md:flex-1">
@@ -53,7 +48,7 @@ export function VariantB() {
                         )}
                       >
                         <Icon
-                          className={cn("size-5", link.limit ? "text-foreground" : "text-mist")}
+                          className={cn("size-5", link.limit ? "text-brand" : "text-mist")}
                           strokeWidth={1.5}
                         />
                       </span>
@@ -116,8 +111,7 @@ export function VariantB() {
       <section id="situations" className="scroll-mt-8 py-24">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
-            <Eyebrow>Ситуации</Eyebrow>
-            <h2 className="text-display-sm mt-6">{situations.title}</h2>
+            <h2 className="text-display-sm">{situations.title}</h2>
             <p className="mt-4 text-lg text-muted-foreground">{situations.subtitle}</p>
           </div>
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -154,7 +148,7 @@ export function VariantB() {
           </div>
 
           <div className="mt-14 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-14">
-            <div className="min-w-0 space-y-4 text-base text-muted-foreground lg:text-right">
+            <div className="min-w-0 space-y-4 text-center text-base text-muted-foreground lg:text-right">
               <p>{cause.intro}</p>
               <p className="text-foreground">{cause.relief}</p>
               <p className="text-foreground">{cause.thesis}</p>
@@ -164,14 +158,19 @@ export function VariantB() {
             <ol className="mx-auto flex w-full max-w-[280px] flex-col lg:w-[280px] items-center rounded-card bg-card p-6 shadow-halo">
               {cause.chain.map((step, index) => {
                 const flagged = cause.examples.some((example) => example.at === step);
+                const Icon = causeIcons[index] ?? FallbackIcon;
                 return (
                   <li key={step} className="flex w-full flex-col items-center">
                     <span
                       className={cn(
-                        "flex h-12 w-full items-center justify-center rounded-full border bg-background text-[15px] font-medium",
+                        "flex h-12 w-full items-center justify-center gap-2.5 rounded-full border bg-background text-[15px] font-medium",
                         flagged ? "border-brand text-foreground shadow-glow" : "border-border text-mist",
                       )}
                     >
+                      <Icon
+                        className={cn("size-[18px] shrink-0", flagged ? "text-ember" : "text-ice")}
+                        strokeWidth={1.5}
+                      />
                       {step}
                     </span>
                     {index < cause.chain.length - 1 && (

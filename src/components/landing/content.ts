@@ -6,7 +6,6 @@ export const TELEGRAM_URL = "https://t.me/";
 export const BRAND = "Скрининг бизнеса";
 
 export const hero = {
-  eyebrow: "Скрининг бизнеса · за 1 день",
   question: "Маркетинг не приносит ожидаемого результата?",
   answerBefore: "Возможно, вы исправляете ",
   answerAccent: "не ту",
@@ -33,13 +32,11 @@ export const hero = {
 
 /** Links of the business chain the screening walks through; `limit` marks the illustrative bottleneck. */
 export const businessChain = [
-  { name: "Спрос", limit: false },
-  { name: "Предложение", limit: true },
-  { name: "Цена", limit: false },
-  { name: "Продукт", limit: false },
+  { name: "Трафик", limit: false },
   { name: "Сайт", limit: false },
-  { name: "Реклама", limit: false },
-  { name: "Отдел продаж", limit: false },
+  { name: "Оффер", limit: true },
+  { name: "Продажи", limit: false },
+  { name: "Прибыль", limit: false },
 ] as const;
 
 export const situations = {
