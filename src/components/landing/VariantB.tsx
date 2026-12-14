@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { businessChain, cause, hero, situations } from "./content";
+import { LandingSections } from "./Sections";
 import { Container, CtaButton, FallbackIcon, SiteNav, causeIcons, chainIcons } from "./shared";
 
 /** Variant B, "Схема": centred hero over a wide horizontal chain diagram, cool Frost accent. */
@@ -201,6 +202,8 @@ export function VariantB() {
           </div>
         </Container>
       </section>
+
+      <LandingSections />
     </div>
   );
 }

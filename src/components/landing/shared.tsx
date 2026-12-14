@@ -29,7 +29,16 @@ export const causeIcons = [Globe, Tag, Megaphone, Inbox, Handshake];
 export const FallbackIcon = Tag;
 
 /** Pill filled with the variant accent, with a glow of the same colour. */
-export function CtaButton({ className, compact = false }: { className?: string; compact?: boolean }) {
+export function CtaButton({
+  className,
+  compact = false,
+  label = hero.cta,
+}: {
+  className?: string;
+  compact?: boolean;
+  /** Button text; each landing block may carry its own call to action. */
+  label?: string;
+}) {
   return (
     <a
       href={TELEGRAM_URL}
@@ -37,13 +46,13 @@ export function CtaButton({ className, compact = false }: { className?: string; 
       rel="noreferrer"
       className={cn(
         "group inline-flex items-center justify-center gap-2 rounded-full bg-brand font-semibold text-primary-foreground shadow-brand transition-shadow duration-300 hover:shadow-brand-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal",
-        compact ? "h-9 px-4 text-[13px]" : "h-12 px-6 text-[15px]",
+        compact ? "h-9 px-4 text-[13px]" : "min-h-12 px-6 py-2.5 text-center text-[15px] leading-tight",
         className,
       )}
     >
-      {compact ? "Обсудить задачу" : hero.cta}
+      {compact ? "Обсудить задачу" : label}
       <ArrowUpRight
-        className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        className="size-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
         strokeWidth={2}
       />
     </a>

@@ -2,6 +2,7 @@ import { Activity, ArrowRight, Compass, RefreshCcw, Wallet } from "lucide-react"
 
 import { cn } from "@/lib/utils";
 import { businessChain, cause, hero, situations } from "./content";
+import { LandingSections } from "./Sections";
 import { Container, CtaButton, FallbackIcon, SiteNav, causeIcons, chainIcons } from "./shared";
 
 const situationIcons = [Compass, Wallet, RefreshCcw, Activity];
@@ -195,6 +196,8 @@ export function VariantA() {
           </div>
         </Container>
       </section>
+
+      <LandingSections divided />
     </div>
   );
 }

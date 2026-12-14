@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { businessChain, cause, hero, situations } from "./content";
+import { LandingSections } from "./Sections";
 import { Container, CtaButton, FallbackIcon, SiteNav, causeIcons, chainIcons } from "./shared";
 
 const funnelWidths = ["w-full", "w-[88%]", "w-[76%]", "w-[64%]", "w-[52%]"];
@@ -177,6 +178,8 @@ export function VariantC() {
           </div>
         </Container>
       </section>
+
+      <LandingSections />
     </div>
   );
 }
