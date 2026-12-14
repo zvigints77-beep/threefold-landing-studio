@@ -54,26 +54,6 @@ export function SiteNav() {
   return (
     <header className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
       <span className="min-w-0 truncate text-[15px] font-semibold tracking-tight">{BRAND}</span>
-      <nav className="hidden items-center gap-1 md:flex" aria-label="Разделы">
-        <a
-          href="#top"
-          className="rounded-full border-b border-signal px-3 py-1.5 text-[13px] font-medium text-foreground"
-        >
-          Скрининг
-        </a>
-        <a
-          href="#situations"
-          className="rounded-full px-3 py-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Ситуации
-        </a>
-        <a
-          href="#cause"
-          className="rounded-full px-3 py-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Причина
-        </a>
-      </nav>
       <CtaButton compact className="shrink-0" />
     </header>
   );
