@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
   Globe,
@@ -14,14 +13,6 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 import { BRAND, TELEGRAM_URL, hero } from "./content";
-
-export type VariantId = "a" | "b" | "c";
-
-export const VARIANTS: { id: VariantId; label: string; name: string }[] = [
-  { id: "a", label: "A", name: "Терминал" },
-  { id: "b", label: "B", name: "Схема" },
-  { id: "c", label: "C", name: "Тикер" },
-];
 
 /** Icons for `businessChain` (first screen) and `cause.chain` (third screen), by index. */
 export const chainIcons = [Megaphone, Monitor, Tag, ShoppingBag, TrendingUp];
@@ -65,38 +56,6 @@ export function SiteNav() {
       <span className="min-w-0 truncate text-[15px] font-semibold tracking-tight">{BRAND}</span>
       <CtaButton compact className="shrink-0" />
     </header>
-  );
-}
-
-/** Floating dock that switches between the three design variants. */
-export function VariantDock({ current }: { current: VariantId }) {
-  return (
-    <nav
-      aria-label="Варианты дизайна"
-      className="fixed inset-x-0 bottom-5 z-50 mx-auto flex w-fit max-w-[calc(100vw-1.5rem)] items-center gap-1 rounded-full border border-mist/40 bg-card p-1.5 shadow-halo"
-    >
-      <span className="hidden px-3 text-xs text-muted-foreground sm:inline">Вариант</span>
-      {VARIANTS.map((variant) => {
-        const active = variant.id === current;
-        return (
-          <Link
-            key={variant.id}
-            to="/"
-            search={{ v: variant.id }}
-            aria-current={active ? "page" : undefined}
-            className={cn(
-              "flex items-center gap-2 rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors",
-              active
-                ? "bg-background text-foreground shadow-glow"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            <span className="tabular-nums">{variant.label}</span>
-            <span className={cn(active ? "inline" : "hidden sm:inline")}>{variant.name}</span>
-          </Link>
-        );
-      })}
-    </nav>
   );
 }
 

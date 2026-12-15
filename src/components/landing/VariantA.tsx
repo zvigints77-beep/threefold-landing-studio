@@ -7,7 +7,7 @@ import { Container, CtaButton, FallbackIcon, SiteNav, causeIcons, chainIcons } f
 
 const situationIcons = [Compass, Wallet, RefreshCcw, Activity];
 
-/** Variant A, "Терминал": centred hero over a short chain of icon tiles, warm Ember accent. */
+/** The chosen design, "Терминал": centred hero over a short chain of icon tiles, warm Ember accent. */
 export function VariantA() {
   return (
     <div id="top">
@@ -197,7 +197,7 @@ export function VariantA() {
         </Container>
       </section>
 
-      <LandingSections divided />
+      <LandingSections />
     </div>
   );
 }

@@ -30,9 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Landing copy lives only in `src/components/landing/content.ts`; design variants import it. Why: variants must differ in design, never in text.
-- Each design variant is one file in `src/components/landing/Variant*.tsx`, chosen by the `v` search param on `/`. Why: variants stay comparable and removable one by one.
-- A variant file holds only the first three screens; every later block lives in `src/components/landing/Sections.tsx` and is rendered by each variant inside its wrapper. Why: the owner has not picked a variant, so later blocks are built once and take the variant accent.
-- A variant sets its accent by overriding `--brand` / `--brand-gradient` on its wrapper; components use `text-brand`, `bg-brand`, `text-brand-gradient`. Why: one accent per variant without hard-coded colours.
-- Chain icons (`chainIcons`, `causeIcons`) and the CTA live in `src/components/landing/shared.tsx`, matched to content arrays by index. Why: all variants show the same icon per chain link.
-- The page backdrop grid is the `bg-grid` utility rendered once in `src/routes/index.tsx`, not per variant. Why: one background for every variant.
+- Landing copy lives only in `src/components/landing/content.ts`; components import it. Why: the owner's text is edited in one place and never rewritten in markup.
+- The owner chose design A; `src/components/landing/VariantA.tsx` holds the first three screens and `Sections.tsx` every later block. Do not reintroduce a variant switcher or the `v` search param. Why: the other variants were rejected.
+- The accent is the `--brand` / `--brand-gradient` tokens in `src/styles.css`; components use `text-brand`, `bg-brand`, `text-brand-gradient`. Why: one accent without hard-coded colours.
+- Icons matched to content arrays by index (`chainIcons`, `causeIcons` in `shared.tsx`, `checkIcons`, `guaranteeIcons` in `Sections.tsx`) and the CTA live beside the components, not in content. Why: content stays plain text.
+- The page backdrop grid is the `bg-grid` utility rendered once in `src/routes/index.tsx`. Why: one background for the whole page.

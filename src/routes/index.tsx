@@ -1,9 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { VariantA } from "@/components/landing/VariantA";
-import { VariantB } from "@/components/landing/VariantB";
-import { VariantC } from "@/components/landing/VariantC";
-import { VariantDock, type VariantId } from "@/components/landing/shared";
 
 const title = "Скрининг бизнеса — найдём главное ограничение роста за 1 день";
 const description =
@@ -12,10 +9,6 @@ const description =
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  validateSearch: (search: Record<string, unknown>): { v?: string } => {
-    const v = search["v"];
-    return typeof v === "string" ? { v } : {};
-  },
   head: () => ({
     meta: [
       { title },
@@ -30,16 +23,10 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { v } = Route.useSearch();
-  const current: VariantId = v === "b" || v === "c" ? v : "a";
-
   return (
-    <main className="relative isolate min-h-screen bg-background pb-28 text-foreground">
+    <main className="relative isolate min-h-screen bg-background pb-12 text-foreground">
       <div aria-hidden className="bg-grid pointer-events-none fixed inset-0 -z-10" />
-      {current === "a" && <VariantA />}
-      {current === "b" && <VariantB />}
-      {current === "c" && <VariantC />}
-      <VariantDock current={current} />
+      <VariantA />
     </main>
   );
 }

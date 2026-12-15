@@ -39,9 +39,9 @@ import { Container, CtaButton, FallbackIcon } from "./shared";
 const checkIcons = [Globe, Users, Package, Megaphone, Handshake, BarChart3];
 const guaranteeIcons = [ListChecks, MessagesSquare, Waypoints, ArrowRight, Lock, Clock];
 
-function Section({ divided, children }: { divided: boolean; children: ReactNode }) {
+function Section({ children }: { children: ReactNode }) {
   return (
-    <section className={cn("py-24", divided && "border-t border-border")}>
+    <section className="border-t border-border py-24">
       <Container>{children}</Container>
     </section>
   );
@@ -118,11 +118,11 @@ function PriorityPreview() {
   );
 }
 
-/** Landing blocks 4–14. One layout for every variant; the accent follows the variant's `--brand`. */
-export function LandingSections({ divided = false }: { divided?: boolean }) {
+/** Landing blocks 4–14, rendered after the first three screens. */
+export function LandingSections() {
   return (
     <>
-      <Section divided={divided}>
+      <Section>
         <SectionHead
           title={
             <>
@@ -151,7 +151,7 @@ export function LandingSections({ divided = false }: { divided?: boolean }) {
         </div>
       </Section>
 
-      <Section divided={divided}>
+      <Section>
         <SectionHead
           title={
             <>
@@ -210,7 +210,7 @@ export function LandingSections({ divided = false }: { divided?: boolean }) {
         </div>
       </Section>
 
-      <Section divided={divided}>
+      <Section>
         <SectionHead
           title={
             <>
@@ -297,7 +297,7 @@ export function LandingSections({ divided = false }: { divided?: boolean }) {
         </div>
       </Section>
 
-      <Section divided={divided}>
+      <Section>
         <SectionHead title={checks.title} subtitle={checks.subtitle} />
         <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {checks.cards.map((card, index) => {
@@ -322,7 +322,7 @@ export function LandingSections({ divided = false }: { divided?: boolean }) {
         <p className="text-heading mx-auto mt-14 max-w-3xl text-center text-mist">{checks.outro}</p>
       </Section>
 
-      <Section divided={divided}>
+      <Section>
         <SectionHead title={deliverables.title} subtitle={deliverables.subtitle} />
         <p className="mt-8 text-center text-base text-mist">{deliverables.lead}</p>
         <div className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-2">
@@ -347,7 +347,7 @@ export function LandingSections({ divided = false }: { divided?: boolean }) {
         </div>
       </Section>
 
-      <Section divided={divided}>
+      <Section>
         <SectionHead
           title={
             <>
@@ -411,7 +411,7 @@ export function LandingSections({ divided = false }: { divided?: boolean }) {
         <CtaBlock label={price.cta} note={price.ctaNote} />
       </Section>
 
-      <Section divided={divided}>
+      <Section>
         <SectionHead
           title={
             <>
@@ -441,7 +441,7 @@ export function LandingSections({ divided = false }: { divided?: boolean }) {
         </div>
       </Section>
 
-      <Section divided={divided}>
+      <Section>
         <SectionHead title={process.title} subtitle={process.subtitle} />
         <ol className="mx-auto mt-14 max-w-2xl">
           {process.steps.map((step, index) => {
@@ -469,7 +469,7 @@ export function LandingSections({ divided = false }: { divided?: boolean }) {
         </ol>
       </Section>
 
-      <Section divided={divided}>
+      <Section>
         <SectionHead title={fit.title} subtitle={fit.subtitle} />
         <div className="mx-auto mt-14 grid max-w-5xl gap-4 md:grid-cols-2">
           <div className="rounded-card border border-brand/50 bg-card p-6 shadow-halo-soft sm:p-8">
@@ -493,7 +493,7 @@ export function LandingSections({ divided = false }: { divided?: boolean }) {
         <CtaBlock label={fit.cta} note={fit.ctaNote} />
       </Section>
 
-      <Section divided={divided}>
+      <Section>
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <h2 className="text-display">
             {final.titleBefore}
@@ -515,7 +515,7 @@ export function LandingSections({ divided = false }: { divided?: boolean }) {
         </div>
       </Section>
 
-      <Section divided={divided}>
+      <Section>
         <SectionHead title={faq.title} />
         <div className="mx-auto mt-12 max-w-3xl space-y-3">
           {faq.items.map((item) => (
