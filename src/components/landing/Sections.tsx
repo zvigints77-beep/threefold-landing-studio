@@ -214,7 +214,7 @@ export function LandingSections() {
           <p className="text-heading text-center text-foreground">{lever.listTitle}</p>
           <ol className="mt-6 grid gap-4 sm:grid-cols-2">
             {lever.list.map((item, index) => (
-              <li key={item} className="rounded-card border border-border p-6 text-center">
+              <li key={item} className="rounded-card border border-border bg-background p-6 text-center">
                 <span className="text-xs tabular-nums text-brand">{String(index + 1).padStart(2, "0")}</span>
                 <p className="mt-3 text-base text-mist">{item}</p>
               </li>
@@ -285,7 +285,7 @@ export function LandingSections() {
               </li>
             ))}
           </ul>
-          <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-card border border-border">
+          <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-card border border-border bg-background">
             <div className="hidden grid-cols-2 border-b border-border md:grid">
               <p className="p-5 text-center text-[15px] font-medium text-muted-foreground">{method.compareHead.usual}</p>
               <p className="border-l border-border bg-card p-5 text-center text-[15px] font-medium text-brand">
@@ -428,7 +428,7 @@ export function LandingSections() {
             <h3 className="text-heading font-medium">{price.includedTitle}</h3>
             <CheckList items={price.included} className="mt-6" />
           </div>
-          <div className="rounded-card border border-border p-6 sm:p-8">
+          <div className="rounded-card border border-border bg-background p-6 sm:p-8">
             <h3 className="text-heading font-medium">{price.afterTitle}</h3>
             <CheckList items={price.after} className="mt-6" />
           </div>
@@ -438,7 +438,7 @@ export function LandingSections() {
           <h3 className="text-heading-lg text-center font-medium">{price.mainTitle}</h3>
           <ul className="mt-6 grid gap-4 md:grid-cols-3">
             {price.main.map((item) => (
-              <li key={item} className="rounded-card border border-brand/50 p-6 text-center text-base text-foreground">
+              <li key={item} className="rounded-card border border-brand/50 bg-background p-6 text-center text-base text-foreground">
                 {item}
               </li>
             ))}
@@ -513,7 +513,7 @@ export function LandingSections() {
             <p className="mt-2 text-base text-muted-foreground">{fit.yes.lead}</p>
             <CheckList items={fit.yes.items} className="mt-5" />
           </div>
-          <div className="rounded-card border border-border p-6 sm:p-8">
+          <div className="rounded-card border border-border bg-background p-6 sm:p-8">
             <h3 className="text-heading font-medium text-muted-foreground">{fit.no.title}</h3>
             <p className="mt-2 text-base text-muted-foreground">{fit.no.lead}</p>
             <ul className="mt-5 space-y-3">
