@@ -333,7 +333,8 @@ export function LandingSections() {
                   <LinkArrow
                     className={cn(
                       "-bottom-6 left-1/2 -translate-x-1/2 translate-y-1/2",
-                      index % 2 === 0 ? "md:hidden" : "md:-left-6",
+                      // Two columns: each card links to the one below it, so the last row has no arrow.
+                      index >= checks.cards.length - 2 && "md:hidden",
                     )}
                   >
                     <MoveVertical className="size-7" strokeWidth={1.5} />
