@@ -1,9 +1,10 @@
 import { Activity, ArrowRight, Compass, RefreshCcw, Wallet } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { businessChain, cause, hero, situations } from "./content";
+import { cause, hero, situations } from "./content";
+import { HeroChain } from "./HeroChain";
 import { LandingSections } from "./Sections";
-import { Container, CtaButton, FallbackIcon, SiteNav, causeIcons, chainIcons } from "./shared";
+import { Container, CtaButton, FallbackIcon, SiteNav, causeIcons } from "./shared";
 
 const situationIcons = [Compass, Wallet, RefreshCcw, Activity];
 
@@ -27,43 +28,7 @@ export function VariantA() {
             <p className="mt-6 max-w-2xl text-base text-mist">{hero.lead}</p>
           </div>
 
-          <ol className="relative mx-auto mt-12 grid max-w-3xl grid-cols-6">
-            <span
-              aria-hidden
-              className="absolute inset-x-[8.33%] top-14 h-px bg-linear-to-r from-ice/25 via-brand to-ice/25 sm:top-[60px]"
-            />
-            {businessChain.map((link, index) => {
-              const Icon = chainIcons[index] ?? FallbackIcon;
-              return (
-                <li key={link.name} className="relative flex min-w-0 flex-col items-center gap-3 pt-8">
-                  {link.limit && (
-                    <span className="absolute left-1/2 top-0 -translate-x-1/2 whitespace-nowrap rounded-full border border-brand/60 bg-background px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-brand">
-                      Ограничение
-                    </span>
-                  )}
-                  <span
-                    className={cn(
-                      "flex size-12 items-center justify-center rounded-2xl border bg-card sm:size-14",
-                      link.limit ? "border-brand shadow-brand" : "border-border",
-                    )}
-                  >
-                    <Icon
-                      className={cn("size-5", link.limit ? "text-brand" : "text-ice")}
-                      strokeWidth={1.5}
-                    />
-                  </span>
-                  <span
-                    className={cn(
-                      "text-center text-xs font-medium sm:text-[13px]",
-                      link.limit ? "text-brand" : "text-muted-foreground",
-                    )}
-                  >
-                    {link.name}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
+          <HeroChain />
 
           <div className="mt-12 flex flex-col items-center text-center">
             <CtaButton className="w-full sm:w-fit" />
