@@ -10,6 +10,8 @@ import {
   Lock,
   Megaphone,
   MessagesSquare,
+  MoveHorizontal,
+  MoveVertical,
   Package,
   ShieldCheck,
   Globe,
@@ -36,16 +38,16 @@ import {
 import { Container, CtaButton, FallbackIcon } from "./shared";
 
 /** Icons for `checks.cards` and `guarantees.items`, by index. */
-const checkIcons = [Globe, Users, Package, Megaphone, Handshake, BarChart3];
+const checkIcons = [Globe, Package, Users, Megaphone, Handshake, BarChart3];
 const guaranteeIcons = [ListChecks, MessagesSquare, Waypoints, ArrowRight, Lock, Clock];
 
-/** Round arrow badge that sits in the gap between two linked cards. */
+/** Two-headed arrow that sits in the gap between two linked cards. */
 function LinkArrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <span
       aria-hidden
       className={cn(
-        "absolute z-10 flex size-8 items-center justify-center rounded-full border border-brand/60 bg-background text-brand",
+        "absolute z-10 flex size-8 items-center justify-center text-brand",
         className,
       )}
     >
@@ -315,10 +317,6 @@ export function LandingSections() {
       <Section>
         <SectionHead title={checks.title} subtitle={checks.subtitle} />
         <ol className="relative mx-auto mt-14 grid max-w-5xl gap-12 md:grid-cols-2">
-          <span
-            aria-hidden
-            className="absolute inset-y-24 left-1/2 hidden -translate-x-1/2 border-l border-dashed border-brand/40 md:block"
-          />
           {checks.cards.map((card, index) => {
             const Icon = checkIcons[index] ?? FallbackIcon;
             return (
@@ -328,7 +326,7 @@ export function LandingSections() {
               >
                 {index % 2 === 0 && index < checks.cards.length - 1 && (
                   <LinkArrow className="-right-6 top-1/2 hidden translate-x-1/2 -translate-y-1/2 md:flex">
-                    <ArrowRight className="size-4" strokeWidth={1.5} />
+                    <MoveHorizontal className="size-7" strokeWidth={1.5} />
                   </LinkArrow>
                 )}
                 {index < checks.cards.length - 1 && (
@@ -338,7 +336,7 @@ export function LandingSections() {
                       index % 2 === 0 ? "md:hidden" : "md:-left-6",
                     )}
                   >
-                    <ArrowDown className="size-4" strokeWidth={1.5} />
+                    <MoveVertical className="size-7" strokeWidth={1.5} />
                   </LinkArrow>
                 )}
                 <span className="flex size-10 items-center justify-center rounded-md border border-border">
