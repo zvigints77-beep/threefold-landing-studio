@@ -1,5 +1,6 @@
 import {
   ArrowUpRight,
+  Filter,
   Globe,
   Handshake,
   Inbox,
@@ -14,8 +15,8 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { BRAND, TELEGRAM_URL, hero } from "./content";
 
-/** Icons for `businessChain` (first screen) and `cause.chain` (third screen), by index. */
-export const chainIcons = [Megaphone, Monitor, Tag, ShoppingBag, TrendingUp];
+/** Icons for `businessChain` (first screen), by index. */
+export const chainIcons = [Filter, Megaphone, Monitor, Tag, ShoppingBag, TrendingUp];
 export const causeIcons = [Globe, Tag, Megaphone, Inbox, Handshake];
 export const FallbackIcon = Tag;
 

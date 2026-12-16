@@ -39,6 +39,21 @@ import { Container, CtaButton, FallbackIcon } from "./shared";
 const checkIcons = [Globe, Users, Package, Megaphone, Handshake, BarChart3];
 const guaranteeIcons = [ListChecks, MessagesSquare, Waypoints, ArrowRight, Lock, Clock];
 
+/** Round arrow badge that sits in the gap between two linked cards. */
+function LinkArrow({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "absolute z-10 flex size-8 items-center justify-center rounded-full border border-brand/60 bg-background text-brand",
+        className,
+      )}
+    >
+      {children}
+    </span>
+  );
+}
+
 function Section({ children }: { children: ReactNode }) {
   return (
     <section className="border-t border-border py-24">
@@ -258,11 +273,11 @@ export function LandingSections() {
 
         <div className="mt-20">
           <h3 className="text-heading-lg text-center font-medium">{method.compareTitle}</h3>
-          <ul className="mt-6 flex flex-wrap justify-center gap-2">
+          <ul className="mt-8 flex flex-wrap justify-center gap-3 sm:gap-4">
             {method.advantages.map((advantage) => (
               <li
                 key={advantage}
-                className="rounded-full border border-brand/60 px-4 py-1.5 text-[13px] font-medium text-brand"
+                className="rounded-full border border-brand bg-brand/10 px-7 py-3 text-xl font-medium tracking-tight text-brand shadow-brand sm:px-9 sm:py-3.5 sm:text-2xl"
               >
                 {advantage}
               </li>
@@ -299,11 +314,33 @@ export function LandingSections() {
 
       <Section>
         <SectionHead title={checks.title} subtitle={checks.subtitle} />
-        <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="relative mx-auto mt-14 grid max-w-5xl gap-12 md:grid-cols-2">
+          <span
+            aria-hidden
+            className="absolute inset-y-24 left-1/2 hidden -translate-x-1/2 border-l border-dashed border-brand/40 md:block"
+          />
           {checks.cards.map((card, index) => {
             const Icon = checkIcons[index] ?? FallbackIcon;
             return (
-              <li key={card.title} className="flex flex-col items-center rounded-card bg-card p-6 text-center shadow-halo-soft">
+              <li
+                key={card.title}
+                className="relative flex flex-col items-center rounded-card bg-card p-6 text-center shadow-halo-soft"
+              >
+                {index % 2 === 0 && index < checks.cards.length - 1 && (
+                  <LinkArrow className="-right-6 top-1/2 hidden translate-x-1/2 -translate-y-1/2 md:flex">
+                    <ArrowRight className="size-4" strokeWidth={1.5} />
+                  </LinkArrow>
+                )}
+                {index < checks.cards.length - 1 && (
+                  <LinkArrow
+                    className={cn(
+                      "-bottom-6 left-1/2 -translate-x-1/2 translate-y-1/2",
+                      index % 2 === 0 ? "md:hidden" : "md:-left-6",
+                    )}
+                  >
+                    <ArrowDown className="size-4" strokeWidth={1.5} />
+                  </LinkArrow>
+                )}
                 <span className="flex size-10 items-center justify-center rounded-md border border-border">
                   <Icon className="size-[18px] text-brand" strokeWidth={1.5} />
                 </span>

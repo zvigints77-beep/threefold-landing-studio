@@ -32,6 +32,7 @@ export const hero = {
 
 /** Links of the business chain the screening walks through; `limit` marks the illustrative bottleneck. */
 export const businessChain = [
+  { name: "Воронка", limit: false },
   { name: "Трафик", limit: false },
   { name: "Сайт", limit: false },
   { name: "Оффер", limit: true },

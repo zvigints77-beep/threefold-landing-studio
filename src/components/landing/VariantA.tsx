@@ -27,10 +27,10 @@ export function VariantA() {
             <p className="mt-6 max-w-2xl text-base text-mist">{hero.lead}</p>
           </div>
 
-          <ol className="relative mx-auto mt-12 grid max-w-3xl grid-cols-5">
+          <ol className="relative mx-auto mt-12 grid max-w-3xl grid-cols-6">
             <span
               aria-hidden
-              className="absolute inset-x-[10%] top-14 h-px bg-linear-to-r from-ice/25 via-brand to-ice/25 sm:top-[60px]"
+              className="absolute inset-x-[8.33%] top-14 h-px bg-linear-to-r from-ice/25 via-brand to-ice/25 sm:top-[60px]"
             />
             {businessChain.map((link, index) => {
               const Icon = chainIcons[index] ?? FallbackIcon;
