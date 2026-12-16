@@ -1,4 +1,3 @@
-import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
@@ -30,8 +29,6 @@ export function HeroChain() {
     const id = setInterval(() => setActive((i) => (i + 1) % businessChain.length), STEP_MS);
     return () => clearInterval(id);
   }, [playing, hovered]);
-
-  const ToggleIcon = playing ? Pause : Play;
 
   return (
     <div className="mx-auto mt-12 max-w-3xl">
@@ -92,14 +89,6 @@ export function HeroChain() {
           );
         })}
       </ol>
-      <button
-        type="button"
-        onClick={() => setPlaying((p) => !p)}
-        className="mx-auto mt-5 flex items-center gap-1.5 rounded-full px-3 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <ToggleIcon className="size-3" strokeWidth={1.5} />
-        {playing ? chainMotion.pause : chainMotion.play}
-      </button>
     </div>
   );
 }

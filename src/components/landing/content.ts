@@ -40,11 +40,9 @@ export const businessChain = [
   { name: "Прибыль", limit: false },
 ] as const;
 
-/** First-screen chain: the moving marker and the control that stops its motion. */
+/** First-screen chain: the label of the moving marker. */
 export const chainMotion = {
   limitLabel: "Ограничение",
-  pause: "Остановить анимацию",
-  play: "Запустить анимацию",
 } as const;
 
 export const situations = {

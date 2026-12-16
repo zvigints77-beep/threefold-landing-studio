@@ -35,4 +35,4 @@ use the editor.
 - The accent is the `--brand` / `--brand-gradient` tokens in `src/styles.css`; components use `text-brand`, `bg-brand`, `text-brand-gradient`. Why: one accent without hard-coded colours.
 - Icons matched to content arrays by index (`chainIcons`, `causeIcons` in `shared.tsx`, `checkIcons`, `guaranteeIcons` in `Sections.tsx`) and the CTA live beside the components, not in content. Why: content stays plain text.
 - The page backdrop grid is the `bg-grid` utility rendered once in `src/routes/index.tsx`. Why: one background for the whole page.
-- The first-screen chain is `src/components/landing/HeroChain.tsx`; its moving "limit" marker keeps a visible stop button and does not start under reduced motion. Why: timed motion must be stoppable.
+- The first-screen chain is `src/components/landing/HeroChain.tsx`; its moving "limit" marker pauses on hover, does not start under reduced motion, and has no stop button. Why: the owner removed the button.
