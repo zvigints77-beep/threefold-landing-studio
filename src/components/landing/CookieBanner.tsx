@@ -7,7 +7,7 @@ const PURPOSES: Purpose[] = ["analytics"];
 const OPEN_EVENT = "cookie-settings-open";
 
 const choiceButton =
-  "inline-flex h-9 flex-1 items-center justify-center rounded-full bg-brand px-4 text-[13px] font-semibold text-primary-foreground transition-shadow duration-300 hover:shadow-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal";
+  "inline-flex h-9 flex-1 items-center justify-center rounded-full border border-brand bg-surface px-4 text-[13px] font-medium text-foreground transition-shadow duration-300 hover:shadow-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal";
 
 /** Small opt-in plate in the bottom-right corner; nothing is granted until the visitor accepts. */
 export function CookieBanner() {
