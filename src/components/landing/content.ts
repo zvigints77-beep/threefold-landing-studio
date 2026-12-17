@@ -1,7 +1,7 @@
 // Landing copy, shared by all three design variants so the text stays identical between them.
 
 /** Telegram chat the CTA opens. Replace with the owner's real link. */
-export const TELEGRAM_URL = "https://t.me/";
+export const TELEGRAM_URL = "https://t.me/anastasia_onthemap";
 
 export const BRAND = "Скрининг бизнеса";
 

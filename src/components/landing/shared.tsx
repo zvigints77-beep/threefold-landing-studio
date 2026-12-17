@@ -1,11 +1,11 @@
 import {
-  ArrowUpRight,
   Filter,
   Globe,
   Handshake,
   Inbox,
   Megaphone,
   Monitor,
+  Send,
   ShoppingBag,
   Tag,
   TrendingUp,
@@ -43,9 +43,9 @@ export function CtaButton({
       )}
     >
       {compact ? "Обсудить задачу" : label}
-      <ArrowUpRight
+      <Send
         className="size-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-        strokeWidth={2}
+        strokeWidth={1.5}
       />
     </a>
   );
