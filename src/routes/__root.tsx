@@ -9,6 +9,8 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { CookieBanner, CookieSettingsLink } from "@/components/landing/CookieBanner";
+import { CONSENT_DEFAULTS_SCRIPT } from "@/lib/consent-defaults";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -103,6 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
+    scripts: [{ children: CONSENT_DEFAULTS_SCRIPT }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -131,6 +134,10 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <footer className="bg-background px-5 pb-8 text-center">
+        <CookieSettingsLink />
+      </footer>
+      <CookieBanner />
     </QueryClientProvider>
   );
 }
