@@ -1,5 +1,5 @@
 import {
-  Send,
+  ArrowUpRight,
   Filter,
   Globe,
   Handshake,
@@ -43,10 +43,9 @@ export function CtaButton({
       )}
     >
       {compact ? "Обсудить задачу" : label}
-      <Send
-        aria-hidden
+      <ArrowUpRight
         className="size-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-        strokeWidth={1.5}
+        strokeWidth={2}
       />
     </a>
   );
