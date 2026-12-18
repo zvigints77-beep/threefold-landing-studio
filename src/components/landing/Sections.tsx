@@ -56,9 +56,18 @@ function LinkArrow({ children, className }: { children: ReactNode; className?: s
   );
 }
 
-function Section({ children }: { children: ReactNode }) {
+/** `light` turns the block into a white band (`band-light` in styles.css); bands alternate with the black canvas. */
+function Section({
+  children,
+  light = false,
+  className,
+}: {
+  children: ReactNode;
+  light?: boolean;
+  className?: string;
+}) {
   return (
-    <section className="border-t border-border py-24">
+    <section className={cn("border-t border-border py-24", light && "band-light", className)}>
       <Container>{children}</Container>
     </section>
   );
@@ -168,7 +177,7 @@ export function LandingSections() {
         </div>
       </Section>
 
-      <Section>
+      <Section light>
         <SectionHead
           title={
             <>
@@ -355,7 +364,10 @@ export function LandingSections() {
             );
           })}
         </ol>
-        <p className="text-heading mx-auto mt-14 max-w-3xl text-center text-mist">{checks.outro}</p>
+      </Section>
+
+      <Section light className="py-16">
+        <p className="text-heading-lg mx-auto max-w-3xl text-center text-foreground">{checks.outro}</p>
       </Section>
 
       <Section>
@@ -383,7 +395,7 @@ export function LandingSections() {
         </div>
       </Section>
 
-      <Section>
+      <Section light>
         <SectionHead
           title={
             <>
@@ -395,7 +407,7 @@ export function LandingSections() {
         />
         <p className="mx-auto mt-8 max-w-2xl text-center text-base text-muted-foreground">{price.intro}</p>
 
-        <div className="mx-auto mt-12 grid max-w-4xl gap-px overflow-hidden rounded-card bg-border md:grid-cols-2">
+        <div className="mx-auto mt-12 grid max-w-4xl gap-px overflow-hidden rounded-card border border-border bg-border md:grid-cols-2">
           <div className="flex flex-col items-center justify-center bg-background p-8 text-center">
             <ul className="space-y-1 text-[2rem] font-bold leading-none tracking-[-0.06em] text-smoke">
               {price.attempts.amounts.map((amount) => (
@@ -422,8 +434,10 @@ export function LandingSections() {
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
+      </Section>
 
-        <div className="mx-auto mt-14 grid max-w-5xl gap-4 md:grid-cols-2">
+      <Section>
+        <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
           <div className="rounded-card bg-card p-6 shadow-halo-soft sm:p-8">
             <h3 className="text-heading font-medium">{price.includedTitle}</h3>
             <CheckList items={price.included} className="mt-6" />

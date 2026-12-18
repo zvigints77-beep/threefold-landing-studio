@@ -37,3 +37,4 @@ use the editor.
 - The page backdrop grid is the `bg-grid` utility rendered once in `src/routes/index.tsx`. Why: one background for the whole page.
 - The first-screen chain is `src/components/landing/HeroChain.tsx`; its moving "limit" marker pauses on hover, does not start under reduced motion, and has no stop button. Why: the owner removed the button.
 - Visitor consent goes only through `src/lib/consent.ts`; its defaults script (`src/lib/consent-defaults.ts`) stays the first head script in `__root.tsx`, and the plate lives in `src/components/landing/CookieBanner.tsx`. Why: one stored answer that the analytics actually follows.
+- A white block is a section with the `band-light` class (`src/styles.css`), which re-declares the colour tokens for a light palette; `Section` in `Sections.tsx` takes `light`. Do not hard-code light colours in components. Why: the same components render on both backgrounds.

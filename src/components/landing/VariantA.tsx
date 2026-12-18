@@ -45,8 +45,12 @@ export function VariantA() {
               </div>
             ))}
           </dl>
+        </Container>
+      </section>
 
-          <div className="mx-auto mt-14 max-w-3xl text-center">
+      <section className="band-light border-t border-border py-24">
+        <Container>
+          <div className="mx-auto max-w-3xl text-center">
             <p className="text-heading text-foreground">{hero.method}</p>
             <p className="mt-4 text-base text-muted-foreground">{hero.methodNote}</p>
             <p className="mt-4 text-base text-muted-foreground">{hero.benefit}</p>
