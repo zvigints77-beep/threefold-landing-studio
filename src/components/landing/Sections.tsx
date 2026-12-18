@@ -340,8 +340,8 @@ export function LandingSections() {
                     <MoveVertical className="size-7" strokeWidth={1.5} />
                   </LinkArrow>
                 )}
-                <span className="flex size-10 items-center justify-center rounded-md border border-border">
-                  <Icon className="size-[18px] text-brand" strokeWidth={1.5} />
+                <span className="flex size-10 items-center justify-center rounded-md bg-brand">
+                  <Icon className="size-[18px] text-background" strokeWidth={1.5} />
                 </span>
                 <h3 className="mt-5 text-lg font-medium leading-snug tracking-tight">
                   <span className="mr-2 tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>

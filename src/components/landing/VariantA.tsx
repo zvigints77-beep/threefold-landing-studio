@@ -79,8 +79,8 @@ export function VariantA() {
                   key={card.title}
                   className="flex flex-col items-center rounded-card bg-card p-6 text-center shadow-halo-soft"
                 >
-                  <span className="flex size-10 items-center justify-center rounded-md border border-border">
-                    <Icon className="size-[18px] text-mist" strokeWidth={1.5} />
+                  <span className="flex size-10 items-center justify-center rounded-md bg-brand">
+                    <Icon className="size-[18px] text-background" strokeWidth={1.5} />
                   </span>
                   <h3 className="mt-6 text-lg font-medium leading-snug tracking-tight">{card.title}</h3>
                   <p className="mt-3 text-muted-foreground">{card.text}</p>
