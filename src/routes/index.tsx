@@ -4,7 +4,7 @@ import { VariantA } from "@/components/landing/VariantA";
 
 const title = "Скрининг бизнеса — найдём главное ограничение роста за 1 день";
 const description =
-  "Маркетинг не приносит ожидаемого результата? За 1 день и 15 000 ₽ найдём, что мешает бизнесу расти, и дадим готовые выводы и план действий.";
+  "Маркетинг не приносит ожидаемого результата? За 1 день и 14 900 ₽ найдём, что мешает бизнесу расти, и дадим готовые выводы и план действий.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
