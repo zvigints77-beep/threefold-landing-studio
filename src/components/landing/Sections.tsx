@@ -491,7 +491,7 @@ export function LandingSections() {
         </div>
       </Section>
 
-      <Section>
+      <Section className="bg-background">
         <SectionHead title={process.title} subtitle={process.subtitle} />
         <ol className="mx-auto mt-14 max-w-2xl">
           {process.steps.map((step, index) => {
@@ -565,7 +565,7 @@ export function LandingSections() {
         </div>
       </Section>
 
-      <Section>
+      <Section className="bg-background">
         <SectionHead title={faq.title} />
         <div className="mx-auto mt-12 max-w-3xl space-y-3">
           {faq.items.map((item) => (
