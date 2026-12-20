@@ -407,32 +407,34 @@ export function LandingSections() {
         />
         <p className="mx-auto mt-8 max-w-2xl text-center text-base text-muted-foreground">{price.intro}</p>
 
-        <div className="mx-auto mt-12 grid max-w-4xl gap-px overflow-hidden rounded-card border border-border bg-border md:grid-cols-2">
-          <div className="flex flex-col items-center justify-center bg-background p-8 text-center">
-            <ul className="space-y-1 text-[2rem] font-bold leading-none tracking-[-0.06em] text-smoke">
+        <div className="mx-auto mt-12 grid max-w-5xl items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-12">
+          <div className="rounded-card border border-border bg-background p-6 text-center sm:p-8">
+            <ul className="space-y-3 text-[clamp(2.5rem,5vw,4rem)] font-bold leading-none tracking-[-0.06em] text-foreground">
               {price.attempts.amounts.map((amount) => (
                 <li key={amount}>{amount}</li>
               ))}
             </ul>
-            <p className="mt-4 text-xs text-muted-foreground">{price.attempts.label}</p>
+            <p className="mt-6 text-base text-muted-foreground">{price.attempts.label}</p>
           </div>
-          <div className="flex flex-col items-center justify-center bg-card p-8 text-center">
-            <p className="text-[3.375rem] font-bold leading-none tracking-[-0.07em] text-brand">{price.screening.amount}</p>
-            <p className="mt-4 text-xs text-muted-foreground">{price.screening.label}</p>
+          <div className="space-y-5 text-center text-base text-muted-foreground md:text-left">
+            {price.problem.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <p className="text-lg font-medium text-foreground">{price.question}</p>
           </div>
         </div>
 
-        <div className="mx-auto mt-12 max-w-2xl space-y-4 text-center text-base text-muted-foreground">
-          {price.problem.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-          <p className="text-foreground">{price.question}</p>
-        </div>
-        <p className="text-heading-lg mx-auto mt-10 max-w-3xl text-center text-foreground">{price.thesis}</p>
-        <div className="mx-auto mt-8 max-w-2xl space-y-4 text-center text-base text-muted-foreground">
-          {price.details.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+        <div className="mx-auto mt-12 grid max-w-5xl items-center gap-8 rounded-card border border-brand/50 bg-brand/5 p-6 sm:p-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-12">
+          <div className="text-center">
+            <p className="text-[clamp(3.5rem,6vw,5rem)] font-bold leading-none tracking-[-0.07em] text-brand">{price.screening.amount}</p>
+            <p className="mt-4 text-base text-muted-foreground">{price.screening.label}</p>
+          </div>
+          <p className="text-heading text-center text-foreground md:text-left">{price.thesis}</p>
+          <div className="space-y-4 border-t border-brand/20 pt-6 text-center text-base text-muted-foreground md:col-span-2">
+            {price.details.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </div>
       </Section>
 
